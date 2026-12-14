@@ -92,9 +92,7 @@ html.content-home::before {
   }
 
   html.content-home::before {
-    background-color: #595e7a;
-    background-blend-mode: multiply;
-    filter: saturate(1.4);
+    background-image: url("/moonless.png");
   }
 
   .profile {
