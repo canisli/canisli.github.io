@@ -1,0 +1,15 @@
+{
+  "name": "canis-li-site",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.3",
+    "cf": "1.1.0",
+    "vite": "8.4.2"
+  },
+  "scripts": {
+    "build": "node stage.js && cf build",
+    "deploy": "node stage.js --upload && cf deploy",
+    "verify": "node verify.js"
+  }
+}

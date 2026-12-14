@@ -87,6 +87,37 @@ html.content-home::before {
   text-decoration-color: currentColor;
 }
 
+@media (prefers-color-scheme: dark) {
+  html.content-home {
+    color-scheme: dark;
+    background-color: #14242e;
+  }
+
+  html.content-home::before {
+    background-color: #595e7a;
+    background-blend-mode: multiply;
+    filter: saturate(1.4);
+  }
+
+  .profile {
+    color: #e5e8df;
+    background: #14242e;
+    box-shadow: 0 4px 18px #080f1b55;
+  }
+
+  .profile h1 { color: #fff6dd; }
+  .profile > p { border-color: #3b5058; }
+  .profile nav a {
+    color: #acddd6;
+    text-decoration-color: #6e9997;
+  }
+
+  .profile nav a:is(:hover, :focus-visible) {
+    color: #ffda88;
+    text-decoration-color: currentColor;
+  }
+}
+
 @media (max-width: 650px) {
   html.content-home::before { background-position: 44% center; }
   .content-home .page-background { padding: 1.5rem; }
