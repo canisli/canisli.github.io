@@ -6,6 +6,97 @@ html {
   background-color: #e4f3d8;
 }
 
+html.content-home {
+  background-color: #d9ded5;
+}
+
+html.content-home::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: url("/wheat-field.webp") center 55% / cover no-repeat;
+}
+
+.content-home .page-background {
+  display: grid;
+  align-items: center;
+  max-width: none;
+  min-height: 100svh;
+  height: auto;
+  padding: 2rem 7vw;
+  background-color: transparent;
+}
+
+.profile {
+  width: min(100%, 27.5rem);
+  padding: 1.85rem;
+  color: #192f39;
+  font: 1.0625rem/1.45 Palatino, "Palatino Linotype", serif;
+  background: #fffdf5;
+  border-radius: 6px;
+  box-shadow: 0 4px 18px #1d2d3424;
+}
+
+.profile header {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.3rem;
+}
+
+.profile h1 {
+  font-size: 2.75rem;
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+
+.profile img {
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 50%;
+}
+
+.profile > p {
+  margin-top: .95rem;
+  padding-bottom: .95rem;
+  border-bottom: 1px solid #dad9cd;
+  text-wrap: pretty;
+}
+
+.profile nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.2em;
+  padding-top: .55rem;
+  max-width: 18rem;
+  font-size: .9375rem;
+}
+
+.profile nav a {
+  white-space: nowrap;
+  padding: .3em 0;
+  color: #1a4750;
+  text-decoration: underline 1px #557672;
+  text-underline-offset: .22em;
+}
+
+.profile nav a:is(:hover, :focus-visible) {
+  color: #83360c;
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 650px) {
+  html.content-home::before { background-position: 44% center; }
+  .content-home .page-background { padding: 1.5rem; }
+  .profile { margin-inline: auto; padding: 1.2rem; font-size: 1rem; }
+  .profile header { gap: 1rem; }
+  .profile h1 { font-size: clamp(1.9rem, 9vw, 2.5rem); }
+  .profile img { width: min(26vw, 104px); height: min(26vw, 104px); }
+  .profile nav { column-gap: 1.15em; }
+}
+
 html.content-astrophotography,
 body.content-astrophotography.page-background {
   background-color: rgb(31 41 55);

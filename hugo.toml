@@ -11,7 +11,7 @@ disableKinds = ["taxonomy", "term"]
 [params.author]
    name = "Canis Li"
    headline = "👋 I'm an MIT undergrad studying physics and computer science, with research in astrophysics and computer vision. I'm currently on leave, interning at OpenAI."
-   image = "CANIS3.jpg"  # path relative to static directory
+   image = "profile.jpg"  # path relative to static directory
 
   links = [
    # { link = {href="/Resume_CanisLi.pdf", text="Resume"} },

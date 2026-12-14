@@ -1,6 +1,6 @@
 {{ define "main" }}
-  <article class="mt-10 flex h-full flex-col items-center justify-center text-center">
-    <header class="mb-3 flex flex-col items-center">
+  <article class="profile">
+    <header>
       {{ with .Site.Params.Author.image }}
         {{ $src := . }}
         {{ $resource := "" }}
@@ -13,56 +13,45 @@
           {{ $src = (.Fill "288x288").RelPermalink }}
         {{ end }}
         <img
-          class="mb-2 h-36 w-36 rounded-full"
-          width="144"
-          height="144"
+          width="120"
+          height="120"
           alt="{{ $.Site.Params.Author.name | default "Author" }}"
           src="{{ $src }}"
         />
       {{ end }}
-      <h1 class="headline-name mb-3 text-4xl font-extrabold dark:text-white">
+      <h1>
         {{ .Params.title | default .Site.Params.Author.name | default .Site.Title | emojify }}
       </h1>
-      {{ with .Site.Params.Author.headline }}
-        <h2 class="headline-description mb-3 text-xl">
-          {{ . | markdownify | emojify }}
-        </h2>
-      {{ end }}
-      {{ with .Content }}
-        <section class="prose pt-5 dark:prose-invert">{{ . | emojify }}</section>
-      {{ end }}
     </header>
-    {{ with .Site.Params.Author.links }}
-      <div class="mt-4 flex min-w-full flex-col flex-wrap sm:min-w-0">
+    {{- with .Site.Params.Author.headline }}
+      <p>{{ . | markdownify | emojify }}</p>
+    {{- end }}
+    {{- with .Content }}
+      <section class="prose pt-5">{{ . | emojify }}</section>
+    {{- end }}
+    {{- with .Site.Params.Author.links }}
+      <nav aria-label="Profile links">
         {{ range $links := . }}
           {{ range $type, $data := $links }}
             {{ $href := $data }}
-            {{ $icon := $type }}
             {{ $text := i18n (printf "link.%s" $type) }}
             {{ $target := "_blank" }}
             {{ $title := "" }}
             {{ if reflect.IsMap $data }}
               {{ with $data.href }}{{ $href = . }}{{ end }}
-              {{ with $data.icon }}{{ $icon = . }}{{ end }}
               {{ with $data.text }}{{ $text = . }}{{ end }}
               {{ with $data.target }}{{ $target = . }}{{ end }}
               {{ with $data.title }}{{ $title = . }}{{ end }}
             {{ end }}
             <a
-              class="link link-{{ $type }} mb-3 min-w-full rounded py-2 text-lg sm:px-24"
               href="{{ $href }}"
               target="{{ $target }}"
               {{ with $title }}title="{{ . }}"{{ end }}
               rel="me noopener noreferrer"
-            >
-              {{- with $icon -}}
-                <span class="mr-1">{{ partial "icon.html" . }}</span>
-              {{- end -}}
-              {{ $text | emojify }}
-            </a>
+            >{{ $text | emojify }}</a>
           {{ end }}
         {{ end }}
-      </div>
+      </nav>
     {{ end }}
   </article>
 {{ end }}
